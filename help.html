@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetroFlow ヘルプ</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .shot { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; margin: 16px 0; }
+  .shot img { width: 270px; max-width: 100%; border-radius: 18px; border: 1px solid #262a31; }
+  .shot ol { flex: 1; min-width: 260px; margin: 0; padding: 0; list-style: none; counter-reset: n; }
+  .shot ol li { counter-increment: n; position: relative; padding-left: 36px; margin: 0 0 12px; }
+  .shot ol li::before { content: counter(n); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: #ffb040; color: #141418; font: 700 13px/24px Arial, sans-serif; text-align: center; }
+  .shot ol li b { color: #e6e8ec; }
+  .toc { columns: 2; column-gap: 24px; padding-left: 20px; }
+  .tag { display: inline-block; font-size: 11px; line-height: 1; padding: 3px 6px; border-radius: 4px; border: 1px solid #ffb040; color: #ffb040; vertical-align: 2px; }
+  .tip { border-left: 3px solid #2ee6f2; padding: 4px 0 4px 14px; margin: 16px 0; }
+  .lane-red { color: #ff5a8a; } .lane-cyan { color: #2ee6f2; } .lane-purple { color: #9b8cff; }
+  .shot .txt { flex: 1; min-width: 260px; }
+  .shot .txt > :first-child { margin-top: 0; }
+  section { margin-top: 40px; }
+  h3 { margin-top: 28px; }
+  kbd { font: inherit; border: 1px solid #3a3f48; border-radius: 4px; padding: 0 5px; background: #1a1d22; }
+  .top { font-size: 13px; text-align: right; }
+</style>
+</head>
+<body>
+<main>
+<h1>Metro<span class="accent">Flow</span> ヘルプ</h1>
+<p class="muted">変拍子メトロノーム MetroFlow の使い方</p>
+<nav>
+  <a href="index.html">サポート</a>
+  <a href="privacy.html">プライバシーポリシー</a>
+</nav>
+
+<ol class="toc">
+  <li><a href="#screen">はじめに：画面の見かた</a></li>
+  <li><a href="#create">曲を作る</a></li>
+  <li><a href="#edit">小節を編集する</a></li>
+  <li><a href="#practice">練習する</a></li>
+  <li><a href="#scan">楽譜から読み取る</a></li>
+  <li><a href="#sound">音の設定</a></li>
+  <li><a href="#songs">曲の管理</a></li>
+  <li><a href="#pro">Pro について</a></li>
+  <li><a href="#faq">よくある質問・お問い合わせ</a></li>
+</ol>
+
+<section id="screen">
+<h2>1. はじめに：画面の見かた</h2>
+<p>アプリを開くと、メトロノームの画面になります。上から流れてくる線が拍で、下の白いラインに重なった瞬間に音が鳴ります。</p>
+
+<div class="shot">
+  <img src="img/main-screen.png" alt="メトロノーム画面。番号は右の説明に対応しています">
+  <ol>
+    <li><b>曲名</b>：タップすると曲の一覧が開きます。曲の切り替えや、新しい曲の追加はここから。</li>
+    <li><b>✎ 編集</b>：今の曲の小節を一覧で見て、拍子・テンポ・練習番号などを直す画面を開きます。</li>
+    <li><b>設定</b>：音色、音量、練習番号の読み上げ、言語などを変えます。</li>
+    <li><b>小節番号</b>：今の小節です。右上の小さな枠は練習番号です。</li>
+    <li><b>拍子とテンポ</b>：「2+2+3」は拍のまとまり（どこにアクセントが来るか）です。下の数字は今のテンポです。</li>
+    <li><b>拍の線</b>：<span class="lane-red">赤</span>＝小節の頭、<span class="lane-cyan">水色</span>＝拍のまとまりの頭、<span class="lane-purple">紫</span>＝それ以外の拍です。</li>
+    <li><b>拍子が変わるところ</b>：拍子が変わる小節の区切りに、新しい拍子が一緒に流れてきます。変わる前に目で確かめられます。</li>
+    <li><b>列のボタン</b>：押すと、その列の音を消します（もう一度押すと戻ります）。右端は拍の間を刻む設定で、押すたびに 8分 → 3連 → 16分 → なし と切り替わります <span class="tag">Pro</span></li>
+    <li><b>練習番号</b>：タップすると、その練習番号から始めます。長押しすると、次の練習番号の前までをくり返します。</li>
+    <li><b>予備拍</b>：再生の前に鳴らすカウントです。上下になぞると数が変わり、タップすると「小節」か「拍」かを選べます。</li>
+    <li><b>開始小節</b>：ここから再生します。上下になぞると 1 小節ずつ動き、タップすると番号で選べます。</li>
+    <li><b>リピート</b>：くり返しの終わりの小節です。決めると、開始小節からここまでをくり返します。</li>
+    <li><b>テンポ</b>：今のテンポと、元のテンポに対する割合（%）です。100% 以外のときにタップすると 100% に戻ります。</li>
+    <li><b>テンポ倍率</b>：曲全体の速さを 40〜120% で変えます。−／＋ で 1% ずつ、目盛りは 10% ごとで、赤い目盛りが 100% です。</li>
+    <li><b>再生／停止</b></li>
+  </ol>
+</div>
+
+<div class="tip">
+  <p><b>指で操作できること</b>（停止中）</p>
+  <ul>
+    <li>拍の線が流れる部分を上下になぞると、開始小節を動かせます。</li>
+    <li>2 本指で広げる／縮めると、拍の線の流れる速さ（間隔）が変わります。</li>
+    <li>拍の線の部分をダブルタップすると、その小節の設定を開きます。</li>
+  </ul>
+</div>
+</section>
+
+<section id="create">
+<h2>2. 曲を作る</h2>
+<div class="shot">
+  <img src="img/new-song.png" alt="新しい曲を追加のメニュー">
+  <div class="txt">
+    <p>曲名をタップして曲の一覧を開き、「＋ 新しい曲を追加」を押します。作り方は 3 つあります。</p>
+    <ul>
+      <li><b>空の曲から作る</b>：拍子を小節ごとに入れて作ります（このあと説明します）。</li>
+      <li><b>楽譜から自動で読み取り</b> <span class="tag">Pro</span>：楽譜の写真や PDF から下書きを作ります（<a href="#scan">5 章</a>）。</li>
+      <li><b>MetroFlow の曲ファイルを開く</b>：MetroFlow で書き出した曲（.metroflow.json）を読み込みます。</li>
+    </ul>
+    <p>無料版で保存できる曲は 3 曲までです。Pro にすると何曲でも保存できます。</p>
+  </div>
+</div>
+
+<h3>小節を追加する（選んで追加）</h3>
+<div class="shot">
+  <img src="img/add-bars.png" alt="小節を追加の画面">
+  <div class="txt">
+    <p>空の曲を作ると、小節の一覧と「＋ 小節を追加」が出ます。</p>
+    <ul>
+      <li><b>上の数字</b>（1 小節の拍の数）を −／＋ で、<b>下の数字</b>（1 拍の音符）を 2・4・8・16 から選びます。「よく使う拍子」をタップしても選べます。</li>
+      <li><b>まとまり</b>：7/8 なら 2+2+3 のように、拍をどう区切るかを選びます。点と点の間をタップして、区切りを自由に入れたり外したりもできます。</li>
+      <li><b>小節数</b>と<b>テンポ</b>を決めて、下のボタンで追加します。続けて次の拍子を追加できます。</li>
+    </ul>
+  </div>
+</div>
+
+<h3>文字でまとめて入力する <span class="tag">Pro</span></h3>
+<div class="shot">
+  <img src="img/add-text.png" alt="文字で入力の画面">
+  <div class="txt">
+    <p>「文字で入力」に切り替えると、拍子を文字でまとめて入れられます。</p>
+    <ul>
+      <li>カンマか改行で区切ります。</li>
+      <li><kbd>x8</kbd> で小節数、<kbd>(2+2+3)</kbd> でまとまりを指定します。</li>
+      <li>例：<kbd>5/8x2, 11/8(2+2+3+2+2)x4, 7/8x2</kbd> → 5/8 を 2 小節、11/8 を 4 小節、7/8 を 2 小節。</li>
+    </ul>
+    <p>入力欄の下に、何小節になるかが表示されます。</p>
+  </div>
+</div>
+<p class="top"><a href="#">▲ 目次へ</a></p>
+</section>
+
+<section id="edit">
+<h2>3. 小節を編集する</h2>
+<div class="shot">
+  <img src="img/editor.png" alt="小節の一覧（編集画面）">
+  <div class="txt">
+    <p>上の <b>✎</b> を押すと、曲の小節がタイルで並んだ編集画面になります。拍子やテンポが変わる小節にだけ、拍子やテンポが表示されます。</p>
+    <ul>
+      <li><b>タップ</b>：小節を選びます。別の小節をもう一度タップすると、その間をまとめて選べます。</li>
+      <li><b>ダブルタップ</b>：その小節の設定を開きます。</li>
+      <li><b>長押し</b>：その小節から再生します。</li>
+      <li>右下のスイッチを入れると、練習番号ごとに行を変えて並べます。</li>
+    </ul>
+    <p>サンプルの曲は直接は編集できません。✎ を押すと「複製して編集」を選べます。</p>
+  </div>
+</div>
+
+<h3>選んだ小節を操作する</h3>
+<div class="shot">
+  <img src="img/editor-select.png" alt="小節を選んだところ">
+  <div class="txt">
+    <p>小節を選ぶと、下にボタンが出ます。</p>
+    <ul>
+      <li><b>設定</b>：拍子・まとまり・テンポ・練習番号を変えます。</li>
+      <li><b>コピー</b>：選んだ小節をコピーします。</li>
+      <li><b>追加</b>：選んだ小節の後ろに小節を追加します。</li>
+      <li><b>削除</b>：選んだ小節を削除します。</li>
+    </ul>
+  </div>
+</div>
+
+<h3>小節の設定</h3>
+<div class="shot">
+  <img src="img/bar-settings.png" alt="小節の設定画面">
+  <div class="txt">
+    <ul>
+      <li><b>拍子とまとまり</b>：追加のときと同じように選びます。</li>
+      <li><b>テンポ</b>：「変えない」「速さ」「rit.」「accel.」「a tempo」から選びます。「速さ」はその小節から新しいテンポにします。</li>
+      <li><b>練習番号</b>：「なし」「次の文字（A, B, C…）」「小節番号」から選びます。練習番号はメトロノーム画面のボタンになり、読み上げにも使われます。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="shot">
+  <img src="img/rit.png" alt="rit. の設定">
+  <div class="txt">
+    <p><b>rit.／accel.</b>：選んだ小節の間で、だんだん遅く（速く）します。最後に何 % のテンポにするか（倍率）か、着地するテンポを指定します。下に「♪=240 → ♪=192（80%）」のように、変わり方が表示されます。</p>
+    <p><b>a tempo</b>：rit. や accel. の前のテンポに戻します。</p>
+  </div>
+</div>
+
+<h3>コピーして貼る</h3>
+<div class="shot">
+  <img src="img/copy.png" alt="コピー中の画面">
+  <div class="txt">
+    <p>「コピー」を押すと、下に「コピー中」と出ます。貼りたい場所の小節をタップして「〇の後ろに貼る」を押すと、その後ろに同じ小節が入ります。× でコピーをやめます。</p>
+  </div>
+</div>
+<p class="top"><a href="#">▲ 目次へ</a></p>
+</section>
+
+<section id="practice">
+<h2>4. 練習する</h2>
+<h3>予備拍</h3>
+<div class="shot">
+  <img src="img/count-in.png" alt="予備拍の設定">
+  <div class="txt">
+    <p>再生の前に鳴らすカウントです。「●● 2」のボタンをタップすると、「小節」か「拍」かと、その数を選べます（最大 4 小節／8 拍）。予備拍は、曲の音とは別の音色で鳴ります。</p>
+  </div>
+</div>
+
+<h3>開始小節</h3>
+<div class="shot">
+  <img src="img/start-bar.png" alt="開始小節の設定">
+  <div class="txt">
+    <p>「▶ 1」のボタンをタップすると、スライダーで開始小節を選べます。スライダーの上には、その小節の練習番号が出ます。</p>
+    <p>停止中に拍の線の部分を上下になぞっても、1 小節ずつ動かせます。練習番号のボタンをタップすると、その練習番号から始まります。</p>
+  </div>
+</div>
+
+<h3>リピート</h3>
+<div class="shot">
+  <img src="img/repeat.png" alt="リピートの設定">
+  <div class="txt">
+    <p>「↻」のボタンでリピートの終わりの小節を決めると、開始小節からそこまでをくり返します。</p>
+    <ul>
+      <li><b>リピートのたびに予備拍</b>：「最初だけ」か「毎回入れる」かを選べます。</li>
+      <li><b>テンポアップ（1 周ごと）</b> <span class="tag">Pro</span>：くり返すたびにテンポ % を少しずつ上げ、100% で止まります。停止すると元のテンポ % に戻ります。ゆっくりから始めて、だんだん本番の速さに近づける練習に使えます。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="shot">
+  <img src="img/mark-repeat.png" alt="練習番号を長押ししてリピート">
+  <div class="txt">
+    <p><b>練習番号でくり返す</b>：練習番号のボタンを長押しすると、その練習番号から次の練習番号の前までをくり返します（ボタンに ↻ が付きます）。</p>
+  </div>
+</div>
+
+<div class="tip">
+  <p>速さを変えたいときは、画面下の<b>テンポ倍率</b>で曲全体を 40〜120% に変えられます。曲のデータは変わりません。</p>
+</div>
+<p class="top"><a href="#">▲ 目次へ</a></p>
+</section>
+
+<section id="scan">
+<h2>5. 楽譜から読み取る <span class="tag">Pro</span></h2>
+<div class="shot">
+  <img src="img/scan.png" alt="楽譜から自動で読み取り">
+  <div class="txt">
+    <p>「新しい曲を追加」→「楽譜から自動で読み取り」で、楽譜から拍子と練習番号の下書きを作ります。</p>
+    <ul>
+      <li><b>カメラで撮る</b>：その場で楽譜を撮影します。</li>
+      <li><b>写真から</b>：撮っておいた楽譜の写真を選びます。</li>
+      <li><b>ファイルから</b>：PDF などのファイルを選びます。</li>
+    </ul>
+    <p>読み取った結果は下書きです。楽譜の状態によっては読み違えることがあるので、編集画面で楽譜と見比べて直してください。</p>
+  </div>
+</div>
+<p class="top"><a href="#">▲ 目次へ</a></p>
+</section>
+
+<section id="sound">
+<h2>6. 音の設定</h2>
+<div class="shot">
+  <img src="img/sound.png" alt="音色と音量の設定">
+  <div class="txt">
+    <p>右上の設定ボタンから開きます。</p>
+    <ul>
+      <li><b>音色</b>：タップすると試し聴きできます。一部の音色は Pro です。</li>
+      <li><b>音量</b>：小節の頭・グループの頭・細分・刻み（拍の間）の音量を、それぞれ変えられます。予備拍の音量は「小節の頭」「細分」と同じです。</li>
+      <li>メトロノーム画面の列のボタンを押すと、その列の音だけを一時的に消せます。</li>
+    </ul>
+  </div>
+</div>
+
+<h3>練習番号の読み上げ <span class="tag">Pro</span></h3>
+<div class="shot">
+  <img src="img/voice.png" alt="練習番号の読み上げの設定">
+  <div class="txt">
+    <p>オンにすると、再生中に練習番号の小節に入るところで、その練習番号を声で知らせます。</p>
+    <ul>
+      <li><b>声</b>：端末に入っている声から選びます。</li>
+      <li><b>声の音量・高さ</b>：一部の声は、変えても反映されません（端末の仕様です）。</li>
+      <li><b>タイミング</b>：読み上げを少し早め／遅めにずらせます。</li>
+      <li><b>クリック</b>：読み上げている間、クリックの音量をこの割合まで下げます。</li>
+    </ul>
+  </div>
+</div>
+<p>このほか、設定では「拍の線が弾けるエフェクト」のオン／オフ、言語（日本語／English）を変えられます。</p>
+<p class="top"><a href="#">▲ 目次へ</a></p>
+</section>
+
+<section id="songs">
+<h2>7. 曲の管理</h2>
+<div class="shot">
+  <img src="img/song-menu.png" alt="曲のメニュー">
+  <div class="txt">
+    <p>曲名をタップすると曲の一覧が開きます。曲をタップするとその曲に切り替わります。右上のボタンで並び順を変えられます。</p>
+    <p>曲の右の「•••」を押すと、次のことができます。</p>
+    <ul>
+      <li><b>編集</b>：小節の編集画面を開きます。</li>
+      <li><b>曲名・作曲者の変更</b></li>
+      <li><b>複製</b>：同じ曲をもう 1 つ作ります。アレンジ違いを作るときに便利です。</li>
+      <li><b>書き出し（共有）</b> <span class="tag">Pro</span>：曲をファイルにして、ほかの人に送ったり、別の端末に移したりできます。受け取った人は「MetroFlow の曲ファイルを開く」で読み込めます。</li>
+      <li><b>削除</b></li>
+    </ul>
+  </div>
+</div>
+<p class="top"><a href="#">▲ 目次へ</a></p>
+</section>
+
+<section id="pro">
+<h2>8. Pro について</h2>
+<div class="shot">
+  <img src="img/pro.png" alt="MetroFlow Pro の画面">
+  <div class="txt">
+    <p>MetroFlow は無料で使えます。Pro（¥500・買い切り）にすると、次のことができるようになります。</p>
+    <ul>
+      <li>楽譜（画像・PDF）から自動で読み取って曲を作る</li>
+      <li>広告なし（拍の線の表示が広くなります）</li>
+      <li>曲を何曲でも保存</li>
+      <li>リピートのたびにテンポを少しずつ上げる練習</li>
+      <li>文字で小節をまとめて入力</li>
+      <li>曲の書き出し（共有）</li>
+      <li>練習用の打楽器の音色（ドラムなど）</li>
+      <li>拍の間を刻む（8 分・3 連・16 分）</li>
+      <li>練習番号の読み上げ</li>
+    </ul>
+    <p>設定画面から購入できます。機種変更したときなどは、設定画面の「購入を復元」を押すと、追加の料金なしで Pro に戻ります。</p>
+  </div>
+</div>
+<p class="top"><a href="#">▲ 目次へ</a></p>
+</section>
+
+<section id="faq">
+<h2>9. よくある質問・お問い合わせ</h2>
+<h3>マナーモードでも音は鳴りますか？</h3>
+<p>はい。メトロノームの音と練習番号の読み上げは、マナーモードでも鳴ります。音量は端末の音量ボタンで調整してください。</p>
+<h3>音が鳴らない列があります</h3>
+<p>メトロノーム画面の列のボタンで、その列の音が消えていないか確かめてください。設定画面の「音量」が 0 になっていないかも確かめてください。</p>
+<h3>ほかの音楽アプリと一緒に使えますか？</h3>
+<p>はい。ほかのアプリで音楽を流しながら、メトロノームを鳴らせます。</p>
+<h3>Bluetooth のイヤホンだと、音と線がずれて感じます</h3>
+<p>Bluetooth のイヤホンやスピーカーは、端末の仕組み上、音が少し遅れて届くことがあります。ずれが気になるときは、端末のスピーカーか有線のイヤホンをお使いください。</p>
+<h3>機種変更したら、曲は移せますか？</h3>
+<p>作った曲と設定は、お使いの端末の中だけに保存されます。移したいときは、曲の書き出し（Pro）でファイルにして、新しい端末で「MetroFlow の曲ファイルを開く」から読み込んでください。Pro は「購入を復元」で戻せます。</p>
+
+<h3>お問い合わせ</h3>
+<p>ご質問・ご要望・不具合のご報告は、アプリの設定画面の「ご意見・ご要望・不具合の報告」か、<a href="index.html">サポートページ</a>のメールアドレスからお送りください。</p>
+<p class="top"><a href="#">▲ 目次へ</a></p>
+</section>
+
+</main>
+</body>
+</html>
