@@ -39,6 +39,7 @@
   <li><a href="#create">Creating a song</a></li>
   <li><a href="#edit">Editing bars</a></li>
   <li><a href="#practice">Practicing</a></li>
+  <li><a href="#record">Recording and playback</a></li>
   <li><a href="#scan">Reading a score</a></li>
   <li><a href="#sound">Sound settings</a></li>
   <li><a href="#songs">Managing songs</a></li>
@@ -57,7 +58,7 @@
     <li><b>✎ Edit</b>: Opens the bar list for the current song, where you can change meters, tempos and rehearsal marks.</li>
     <li><b>Settings</b>: Change sounds, volumes, spoken rehearsal marks, language and more.</li>
     <li><b>Bar number</b>: The current bar. The small box at the upper right is the rehearsal mark.</li>
-    <li><b>Meter and tempo</b>: "2+2+3" is the beat grouping (where the accents fall). The number below is the current tempo.</li>
+    <li><b>Meter and time</b>: "2+2+3" is the beat grouping (where the accents fall). Below it is the playing time (now / total). Time is counted at 100% tempo, so when you lower the tempo, the current time moves more slowly. When looping, it goes back to 0:00 on each pass.</li>
     <li><b>Beat lines</b>: <span class="lane-red">Red</span> = the downbeat, <span class="lane-cyan">cyan</span> = the start of each beat group, <span class="lane-purple">purple</span> = the other beats.</li>
     <li><b>Meter changes</b>: Where the meter changes, the new meter flows down with the bar line, so you can see it coming.</li>
     <li><b>Lane buttons</b>: Tap to mute that lane (tap again to unmute). The rightmost button adds clicks between the beats and switches 8ths → triplets → 16ths → off each time you tap it <span class="tag">Pro</span></li>
@@ -65,8 +66,9 @@
     <li><b>Count-in</b>: Clicks played before the song starts. Drag up or down to change the number; tap to choose bars or beats.</li>
     <li><b>Start bar</b>: Playback starts here. Drag up or down to move one bar at a time; tap to pick a bar number.</li>
     <li><b>Loop</b>: The last bar of the loop. When set, the app loops from the start bar to this bar.</li>
-    <li><b>Tempo</b>: The current tempo and its percentage of the original tempo. When it isn't 100%, tap to go back to 100%.</li>
+    <li><b>Tempo</b>: The current tempo and its percentage of the original tempo. While playing, it follows the tempo of the current bar. When it isn't 100%, tap to go back to 100%.</li>
     <li><b>Tempo scale</b>: Changes the speed of the whole song from 40% to 120%. − and + change it by 1%. The marks are every 10%; the red mark is 100%.</li>
+    <li><b>● Record</b> <span class="tag">iPhone</span>: Tap to turn the play button into "Record &amp; play" (<a href="#record">section 5</a>).</li>
     <li><b>Play / Stop</b></li>
   </ol>
 </div>
@@ -77,6 +79,7 @@
     <li>Drag up or down on the beat lines to move the start bar.</li>
     <li>Pinch with two fingers to change how fast the beat lines scroll (the spacing).</li>
     <li>Double-tap the beat lines to open the settings for that bar.</li>
+    <li>Sheets that slide up from the bottom, such as the song list and Settings, close when you drag their top down.</li>
   </ul>
 </div>
 </section>
@@ -89,7 +92,7 @@
     <p>Tap the song title to open the song list, then tap "+ Add a song". There are three ways to create a song.</p>
     <ul>
       <li><b>Start from scratch</b>: Enter the meter bar by bar (explained below).</li>
-      <li><b>Read a score automatically</b> <span class="tag">Pro</span>: Makes a draft from a photo or PDF of a score (<a href="#scan">section 5</a>).</li>
+      <li><b>Read a score automatically</b> <span class="tag">Pro</span>: Makes a draft from a photo or PDF of a score (<a href="#scan">section 6</a>).</li>
       <li><b>Open a MetroFlow song file</b>: Opens a song exported from MetroFlow (.metroflow.json).</li>
     </ul>
     <p>The free version can save up to 3 songs. With Pro, you can save as many as you like.</p>
@@ -229,8 +232,51 @@
 <p class="top"><a href="#">▲ Back to contents</a></p>
 </section>
 
+<section id="record">
+<h2>5. Recording and playback <span class="tag">iPhone</span></h2>
+<p>Record yourself while the metronome plays. On playback, the beat lines and your waveform flow together, so you can see where you rushed or dragged. Recording is free.</p>
+<h3>Recording</h3>
+<div class="shot">
+  <img src="img/en/rec-record.png" alt="Recording in progress">
+  <div class="txt">
+    <ul>
+      <li>Tap <b>●</b> to the left of the play button. The play button changes to "Record &amp; play"; tap it to start the metronome and recording together.</li>
+      <li>"● REC" and the recording time are shown above the beat lines. When you stop, or the song reaches the end, the recording is saved automatically.</li>
+      <li>When a loop is set, only one pass of the loop is recorded.</li>
+      <li>The first time, you'll be asked to allow the microphone. If you didn't allow it, turn on the microphone in the iPhone Settings app &gt; MetroFlow.</li>
+    </ul>
+  </div>
+</div>
+<h3>Playing back</h3>
+<div class="shot">
+  <img src="img/en/rec-replay.png" alt="Playing back a recording">
+  <div class="txt">
+    <ul>
+      <li>Tap the song title to open the song list and switch to "Recordings" at the top. Tap a recording to open the playback screen.</li>
+      <li>The beat lines and your waveform flow along with the recording, metronome clicks included.</li>
+      <li>Use the bar at the bottom to jump to any point or pause. Change the <b>speed</b> from 50% to 150% (the pitch stays the same).</li>
+      <li>The song as it was when you recorded is saved with the recording, so you can still play it back after editing or deleting the song.</li>
+    </ul>
+  </div>
+</div>
+<h3>Timing results</h3>
+<div class="shot">
+  <img src="img/en/rec-result.png" alt="Timing results">
+  <div class="txt">
+    <p>Notes played near a beat line are marked PERFECT, GREAT, GOOD or BAD. At the end you'll see the totals and how early or late you were on average.</p>
+    <ul>
+      <li>The results are a guide. The metronome clicks are recorded too, so results can be less reliable when the clicks play from the iPhone speaker. <b>Recording while listening on earphones gives more accurate results.</b></li>
+      <li>Notes far from the beat lines, and notes that overlap spoken rehearsal marks, aren't judged.</li>
+    </ul>
+  </div>
+</div>
+<h3>Exporting and deleting recordings</h3>
+<p>In the recording list, tap "•••" next to a recording to <b>Export audio</b> (an m4a file you can save to Files or send to other apps) or <b>Delete</b> it. You can also swipe a recording left to delete it.</p>
+<p class="top"><a href="#">▲ Back to contents</a></p>
+</section>
+
 <section id="scan">
-<h2>5. Reading a score <span class="tag">Pro</span></h2>
+<h2>6. Reading a score <span class="tag">Pro</span></h2>
 <div class="shot">
   <img src="img/en/scan.png" alt="Read a score automatically">
   <div class="txt">
@@ -248,7 +294,7 @@
 </section>
 
 <section id="sound">
-<h2>6. Sound settings</h2>
+<h2>7. Sound settings</h2>
 <div class="shot">
   <img src="img/en/sound.png" alt="Sound and volume settings">
   <div class="txt">
@@ -279,7 +325,7 @@
 </section>
 
 <section id="songs">
-<h2>7. Managing songs</h2>
+<h2>8. Managing songs</h2>
 <div class="shot">
   <img src="img/en/song-menu.png" alt="The song menu">
   <div class="txt">
@@ -292,19 +338,20 @@
       <li><b>Export (share)</b> <span class="tag">Pro</span>: Save the song as a file to send to others or move to another device. Open it with "Open a MetroFlow song file".</li>
       <li><b>Delete</b></li>
     </ul>
+    <p>You can also swipe a song left to delete it. To delete several at once, tap "Select" at the top, choose the songs, then delete them (sample songs can't be deleted).</p>
   </div>
 </div>
 <p class="top"><a href="#">▲ Back to contents</a></p>
 </section>
 
 <section id="pro">
-<h2>8. About Pro</h2>
+<h2>9. About Pro</h2>
 <div class="shot">
   <img src="img/en/pro.png" alt="The MetroFlow Pro screen">
   <div class="txt">
     <p>MetroFlow is free to use. Pro is a one-time purchase that unlocks:</p>
     <ul>
-      <li>Creating songs automatically from score images and PDFs (the result is a draft; see <a href="#scan">section 5</a>)</li>
+      <li>Creating songs automatically from score images and PDFs (the result is a draft; see <a href="#scan">section 6</a>)</li>
       <li>No ads (and a taller beat view)</li>
       <li>Saving as many songs as you like</li>
       <li>Speeding up a little on each loop</li>
@@ -321,7 +368,7 @@
 </section>
 
 <section id="faq">
-<h2>9. FAQ and contact</h2>
+<h2>10. FAQ and contact</h2>
 <h3>Does the app play sound in silent mode?</h3>
 <p>Yes. The clicks and the spoken rehearsal marks play even in silent mode. Use the volume buttons to adjust the level.</p>
 <h3>A lane makes no sound</h3>
@@ -332,6 +379,9 @@
 <p>Bluetooth earphones and speakers can add a small delay because of how the device works. If it bothers you, use the device speaker or wired earphones.</p>
 <h3>Can I move my songs to a new device?</h3>
 <p>Your songs and settings are stored only on your device. To move them, export your songs to files (Pro) and open them on the new device with "Open a MetroFlow song file". Pro can be restored with "Restore purchase".</p>
+
+<h3>Is there an Android version?</h3>
+<p>Not yet. MetroFlow is currently available for iPhone only, including recording.</p>
 
 <h3>Contact</h3>
 <p>For questions, requests or bug reports, use "Feedback, requests and bug reports" in the app's Settings, or email the address on the <a href="index.html#en">support page</a>.</p>
