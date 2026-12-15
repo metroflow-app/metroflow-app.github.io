@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetroFlow Help</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .shot { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; margin: 16px 0; }
+  .shot img { width: 270px; max-width: 100%; border-radius: 18px; border: 1px solid #262a31; }
+  .shot ol { flex: 1; min-width: 260px; margin: 0; padding: 0; list-style: none; counter-reset: n; }
+  .shot ol li { counter-increment: n; position: relative; padding-left: 36px; margin: 0 0 12px; }
+  .shot ol li::before { content: counter(n); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: #ffb040; color: #141418; font: 700 13px/24px Arial, sans-serif; text-align: center; }
+  .shot ol li b { color: #e6e8ec; }
+  .toc { columns: 2; column-gap: 24px; padding-left: 20px; }
+  .tag { display: inline-block; font-size: 11px; line-height: 1; padding: 3px 6px; border-radius: 4px; border: 1px solid #ffb040; color: #ffb040; vertical-align: 2px; }
+  .tip { border-left: 3px solid #2ee6f2; padding: 4px 0 4px 14px; margin: 16px 0; }
+  .lane-red { color: #ff5a8a; } .lane-cyan { color: #2ee6f2; } .lane-purple { color: #9b8cff; }
+  .shot .txt { flex: 1; min-width: 260px; }
+  .shot .txt > :first-child { margin-top: 0; }
+  section { margin-top: 40px; }
+  h3 { margin-top: 28px; }
+  kbd { font: inherit; border: 1px solid #3a3f48; border-radius: 4px; padding: 0 5px; background: #1a1d22; }
+  .top { font-size: 13px; text-align: right; }
+</style>
+</head>
+<body>
+<main>
+<h1>Metro<span class="accent">Flow</span> Help</h1>
+<p class="muted">How to use MetroFlow, the variable-meter metronome</p>
+<nav>
+  <a href="index.html#en">Support</a>
+  <a href="privacy.html#en">Privacy Policy</a>
+  <a href="help.html">日本語</a>
+</nav>
+
+<ol class="toc">
+  <li><a href="#screen">Getting started: the main screen</a></li>
+  <li><a href="#create">Creating a song</a></li>
+  <li><a href="#edit">Editing bars</a></li>
+  <li><a href="#practice">Practicing</a></li>
+  <li><a href="#scan">Reading a score</a></li>
+  <li><a href="#sound">Sound settings</a></li>
+  <li><a href="#songs">Managing songs</a></li>
+  <li><a href="#pro">About Pro</a></li>
+  <li><a href="#faq">FAQ and contact</a></li>
+</ol>
+
+<section id="screen">
+<h2>1. Getting started: the main screen</h2>
+<p>When you open the app, you see the metronome screen. The lines flowing down are the beats. A sound plays the moment a line reaches the white line at the bottom.</p>
+
+<div class="shot">
+  <img src="img/en/main-screen.png" alt="The metronome screen. The numbers match the list on the right">
+  <ol>
+    <li><b>Song title</b>: Tap to open the song list. Switch songs or add a new one here.</li>
+    <li><b>✎ Edit</b>: Opens the bar list for the current song, where you can change meters, tempos and rehearsal marks.</li>
+    <li><b>Settings</b>: Change sounds, volumes, spoken rehearsal marks, language and more.</li>
+    <li><b>Bar number</b>: The current bar. The small box at the upper right is the rehearsal mark.</li>
+    <li><b>Meter and tempo</b>: "2+2+3" is the beat grouping (where the accents fall). The number below is the current tempo.</li>
+    <li><b>Beat lines</b>: <span class="lane-red">Red</span> = the downbeat, <span class="lane-cyan">cyan</span> = the start of each beat group, <span class="lane-purple">purple</span> = the other beats.</li>
+    <li><b>Meter changes</b>: Where the meter changes, the new meter flows down with the bar line, so you can see it coming.</li>
+    <li><b>Lane buttons</b>: Tap to mute that lane (tap again to unmute). The rightmost button adds clicks between the beats and switches 8ths → triplets → 16ths → off each time you tap it <span class="tag">Pro</span></li>
+    <li><b>Rehearsal marks</b>: Tap to start from that mark. Long-press to loop up to the next mark.</li>
+    <li><b>Count-in</b>: Clicks played before the song starts. Drag up or down to change the number; tap to choose bars or beats.</li>
+    <li><b>Start bar</b>: Playback starts here. Drag up or down to move one bar at a time; tap to pick a bar number.</li>
+    <li><b>Loop</b>: The last bar of the loop. When set, the app loops from the start bar to this bar.</li>
+    <li><b>Tempo</b>: The current tempo and its percentage of the original tempo. When it isn't 100%, tap to go back to 100%.</li>
+    <li><b>Tempo scale</b>: Changes the speed of the whole song from 40% to 120%. − and + change it by 1%. The marks are every 10%; the red mark is 100%.</li>
+    <li><b>Play / Stop</b></li>
+  </ol>
+</div>
+
+<div class="tip">
+  <p><b>Gestures</b> (while stopped)</p>
+  <ul>
+    <li>Drag up or down on the beat lines to move the start bar.</li>
+    <li>Pinch with two fingers to change how fast the beat lines scroll (the spacing).</li>
+    <li>Double-tap the beat lines to open the settings for that bar.</li>
+  </ul>
+</div>
+</section>
+
+<section id="create">
+<h2>2. Creating a song</h2>
+<div class="shot">
+  <img src="img/en/new-song.png" alt="The Add a song menu">
+  <div class="txt">
+    <p>Tap the song title to open the song list, then tap "+ Add a song". There are three ways to create a song.</p>
+    <ul>
+      <li><b>Start from scratch</b>: Enter the meter bar by bar (explained below).</li>
+      <li><b>Read a score automatically</b> <span class="tag">Pro</span>: Makes a draft from a photo or PDF of a score (<a href="#scan">section 5</a>).</li>
+      <li><b>Open a MetroFlow song file</b>: Opens a song exported from MetroFlow (.metroflow.json).</li>
+    </ul>
+    <p>The free version can save up to 3 songs. With Pro, you can save as many as you like.</p>
+  </div>
+</div>
+
+<h3>Adding bars (Pick)</h3>
+<div class="shot">
+  <img src="img/en/add-bars.png" alt="The Add bars screen">
+  <div class="txt">
+    <p>A new song shows the bar list and an "+ Add bars" button.</p>
+    <ul>
+      <li>Change the <b>top number</b> (beats per bar) with − and +, and choose the <b>bottom number</b> (beat note) from 2, 4, 8 and 16. You can also tap one of the "Common meters".</li>
+      <li><b>Grouping</b>: Choose how the beats are grouped, for example 2+2+3 for 7/8. You can also tap between the dots to add or remove a split.</li>
+      <li>Set the <b>number of bars</b> and the <b>tempo</b>, then tap the button at the bottom to add them. You can keep adding the next meter.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Adding bars by typing <span class="tag">Pro</span></h3>
+<div class="shot">
+  <img src="img/en/add-text.png" alt="The Type tab">
+  <div class="txt">
+    <p>Switch to "Type" to enter many meters at once as text.</p>
+    <ul>
+      <li>Separate entries with commas or new lines.</li>
+      <li>Use <kbd>x8</kbd> for the number of bars and <kbd>(2+2+3)</kbd> for the grouping.</li>
+      <li>Example: <kbd>5/8x2, 11/8(2+2+3+2+2)x4, 7/8x2</kbd> → 2 bars of 5/8, 4 bars of 11/8, then 2 bars of 7/8.</li>
+    </ul>
+    <p>The number of bars is shown below the text box.</p>
+  </div>
+</div>
+<p class="top"><a href="#">▲ Back to contents</a></p>
+</section>
+
+<section id="edit">
+<h2>3. Editing bars</h2>
+<div class="shot">
+  <img src="img/en/editor.png" alt="The bar list (editor)">
+  <div class="txt">
+    <p>Tap <b>✎</b> at the top to open the editor, where the bars of the song are shown as tiles. A meter or tempo is shown only on bars where it changes.</p>
+    <ul>
+      <li><b>Tap</b>: Select a bar. Tap another bar to select everything in between.</li>
+      <li><b>Double-tap</b>: Open the settings for that bar.</li>
+      <li><b>Long-press</b>: Play from that bar.</li>
+      <li>Turn on the switch at the lower right to start a new line at each rehearsal mark.</li>
+    </ul>
+    <p>Sample songs can't be edited directly. Tap ✎ and choose to edit a copy instead.</p>
+  </div>
+</div>
+
+<h3>Working with selected bars</h3>
+<div class="shot">
+  <img src="img/en/editor-select.png" alt="Bars selected in the editor">
+  <div class="txt">
+    <p>When you select bars, buttons appear at the bottom.</p>
+    <ul>
+      <li><b>Settings</b>: Change the meter, grouping, tempo and rehearsal mark.</li>
+      <li><b>Copy</b>: Copy the selected bars.</li>
+      <li><b>Add</b>: Add bars after the selection.</li>
+      <li><b>Delete</b>: Delete the selected bars.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Bar settings</h3>
+<div class="shot">
+  <img src="img/en/bar-settings.png" alt="The bar settings screen">
+  <div class="txt">
+    <ul>
+      <li><b>Meter and grouping</b>: Choose them the same way as when adding bars.</li>
+      <li><b>Tempo</b>: Choose "No change", "Tempo", "rit.", "accel." or "a tempo". "Tempo" sets a new tempo from that bar.</li>
+      <li><b>Rehearsal mark</b>: Choose "None", the next letter (A, B, C…), or the bar number. Rehearsal marks become buttons on the metronome screen and are also used for the spoken marks.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="shot">
+  <img src="img/en/rit.png" alt="rit. settings">
+  <div class="txt">
+    <p><b>rit. / accel.</b>: Gradually slows down (or speeds up) across the selected bars. Set the final tempo as a percentage of the current tempo, or as a target tempo. Below, you can see the change, for example "♪=240 → ♪=192 (80%)".</p>
+    <p><b>a tempo</b>: Goes back to the tempo before the rit. or accel.</p>
+  </div>
+</div>
+
+<h3>Copy and paste</h3>
+<div class="shot">
+  <img src="img/en/copy.png" alt="Copying bars">
+  <div class="txt">
+    <p>When you tap "Copy", "Copied" appears at the bottom. Tap the bar you want to paste after, then tap "Paste after …" to insert the same bars after it. Tap × to stop copying.</p>
+  </div>
+</div>
+<p class="top"><a href="#">▲ Back to contents</a></p>
+</section>
+
+<section id="practice">
+<h2>4. Practicing</h2>
+<h3>Count-in</h3>
+<div class="shot">
+  <img src="img/en/count-in.png" alt="Count-in settings">
+  <div class="txt">
+    <p>Clicks played before the song starts. Tap the "●● 2" button to choose bars or beats and how many (up to 4 bars or 8 beats). The count-in uses a different sound from the song.</p>
+  </div>
+</div>
+
+<h3>Start bar</h3>
+<div class="shot">
+  <img src="img/en/start-bar.png" alt="Start bar settings">
+  <div class="txt">
+    <p>Tap the "▶ 1" button to pick the start bar with a slider. The rehearsal mark of that bar is shown above the slider.</p>
+    <p>While stopped, you can also drag up or down on the beat lines to move one bar at a time. Tapping a rehearsal mark button starts from that mark.</p>
+  </div>
+</div>
+
+<h3>Loop</h3>
+<div class="shot">
+  <img src="img/en/repeat.png" alt="Loop settings">
+  <div class="txt">
+    <p>Set the last bar of the loop with the "↻" button, and the app loops from the start bar to that bar.</p>
+    <ul>
+      <li><b>Count-in on each loop</b>: Choose "First only" or "Every loop".</li>
+      <li><b>Speed up each loop</b> <span class="tag">Pro</span>: Raises the tempo % a little on every loop and stops at 100%. When you stop, it goes back to the starting tempo %. Start slowly and work up to full speed.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="shot">
+  <img src="img/en/mark-repeat.png" alt="Long-press a rehearsal mark to loop">
+  <div class="txt">
+    <p><b>Loop by rehearsal mark</b>: Long-press a rehearsal mark button to loop from that mark up to the next one (the button shows ↻).</p>
+  </div>
+</div>
+
+<div class="tip">
+  <p>To change the speed, use the <b>tempo scale</b> at the bottom of the screen to set the whole song to 40–120%. The song data itself doesn't change.</p>
+</div>
+<p class="top"><a href="#">▲ Back to contents</a></p>
+</section>
+
+<section id="scan">
+<h2>5. Reading a score <span class="tag">Pro</span></h2>
+<div class="shot">
+  <img src="img/en/scan.png" alt="Read a score automatically">
+  <div class="txt">
+    <p>Choose "Add a song" → "Read a score automatically" to make a draft of the meters and rehearsal marks from a score.</p>
+    <ul>
+      <li><b>Camera</b>: Take a photo of the score right there.</li>
+      <li><b>Photos</b>: Choose a photo of the score you took earlier.</li>
+      <li><b>Files</b>: Choose a PDF or another file.</li>
+    </ul>
+    <p>The result is a draft. Depending on the notation and image quality (handwritten scores, tilted or dark photos, and so on), some parts may not be read correctly. Compare it with the score in the editor and fix it as needed.</p>
+    <p><b>Try it for free</b>: In the free version, "Read a score automatically" becomes "Try reading a score". You can check the result in the bar list and play it (editing and saving are Pro features). Please check how well your own scores are read before buying Pro.</p>
+  </div>
+</div>
+<p class="top"><a href="#">▲ Back to contents</a></p>
+</section>
+
+<section id="sound">
+<h2>6. Sound settings</h2>
+<div class="shot">
+  <img src="img/en/sound.png" alt="Sound and volume settings">
+  <div class="txt">
+    <p>Open these from the settings button at the upper right.</p>
+    <ul>
+      <li><b>Sound</b>: Tap a sound to preview it. Some sounds are Pro only.</li>
+      <li><b>Volume</b>: Set the volume of the downbeat, group starts, beats and subdivisions separately. The count-in uses the Downbeat and Beat volumes.</li>
+      <li>Use the lane buttons on the metronome screen to mute a lane for a moment.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Spoken rehearsal marks <span class="tag">Pro</span></h3>
+<div class="shot">
+  <img src="img/en/voice.png" alt="Spoken rehearsal mark settings">
+  <div class="txt">
+    <p>When this is on, a voice calls out each rehearsal mark as its bar begins.</p>
+    <ul>
+      <li><b>Voice</b>: Choose from the voices on your device.</li>
+      <li><b>Voice volume and pitch</b>: Some voices ignore these settings (a limit of the device).</li>
+      <li><b>Timing</b>: Make the voice a little earlier or later.</li>
+      <li><b>Clicks</b>: While the voice speaks, the clicks drop to this volume.</li>
+    </ul>
+  </div>
+</div>
+<p>In Settings you can also turn the "Hit effect" (the beat lines bursting) on or off and change the language (日本語 / English).</p>
+<p class="top"><a href="#">▲ Back to contents</a></p>
+</section>
+
+<section id="songs">
+<h2>7. Managing songs</h2>
+<div class="shot">
+  <img src="img/en/song-menu.png" alt="The song menu">
+  <div class="txt">
+    <p>Tap the song title to open the song list. Tap a song to switch to it. Use the button at the upper right to change the order.</p>
+    <p>Tap "•••" next to a song to:</p>
+    <ul>
+      <li><b>Edit</b>: Open the editor.</li>
+      <li><b>Edit title &amp; composer</b></li>
+      <li><b>Duplicate</b>: Make a copy of the song, handy for a different arrangement.</li>
+      <li><b>Export (share)</b> <span class="tag">Pro</span>: Save the song as a file to send to others or move to another device. Open it with "Open a MetroFlow song file".</li>
+      <li><b>Delete</b></li>
+    </ul>
+  </div>
+</div>
+<p class="top"><a href="#">▲ Back to contents</a></p>
+</section>
+
+<section id="pro">
+<h2>8. About Pro</h2>
+<div class="shot">
+  <img src="img/en/pro.png" alt="The MetroFlow Pro screen">
+  <div class="txt">
+    <p>MetroFlow is free to use. Pro is a one-time purchase that unlocks:</p>
+    <ul>
+      <li>Creating songs automatically from score images and PDFs (the result is a draft; see <a href="#scan">section 5</a>)</li>
+      <li>No ads (and a taller beat view)</li>
+      <li>Saving as many songs as you like</li>
+      <li>Speeding up a little on each loop</li>
+      <li>Adding bars by typing</li>
+      <li>Exporting (sharing) songs</li>
+      <li>Recorded percussion sounds (drums and more)</li>
+      <li>Subdivision clicks (8ths, triplets, 16ths)</li>
+      <li>Spoken rehearsal marks</li>
+    </ul>
+    <p>You can buy Pro from Settings. If you change devices, tap "Restore purchase" in Settings to get Pro back at no extra cost.</p>
+  </div>
+</div>
+<p class="top"><a href="#">▲ Back to contents</a></p>
+</section>
+
+<section id="faq">
+<h2>9. FAQ and contact</h2>
+<h3>Does the app play sound in silent mode?</h3>
+<p>Yes. The clicks and the spoken rehearsal marks play even in silent mode. Use the volume buttons to adjust the level.</p>
+<h3>A lane makes no sound</h3>
+<p>Check that the lane isn't muted with its button on the metronome screen, and that its volume in Settings isn't 0.</p>
+<h3>Can I use it with other music apps?</h3>
+<p>Yes. You can play the metronome while music plays in another app.</p>
+<h3>With Bluetooth earphones, the sound feels out of sync with the lines</h3>
+<p>Bluetooth earphones and speakers can add a small delay because of how the device works. If it bothers you, use the device speaker or wired earphones.</p>
+<h3>Can I move my songs to a new device?</h3>
+<p>Your songs and settings are stored only on your device. To move them, export your songs to files (Pro) and open them on the new device with "Open a MetroFlow song file". Pro can be restored with "Restore purchase".</p>
+
+<h3>Contact</h3>
+<p>For questions, requests or bug reports, use "Feedback, requests and bug reports" in the app's Settings, or email the address on the <a href="index.html#en">support page</a>.</p>
+<p class="top"><a href="#">▲ Back to contents</a></p>
+</section>
+
+</main>
+</body>
+</html>
