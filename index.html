@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MetroFlow サポート / Support</title>
+<title>MetroFlow サポート</title>
 <link rel="stylesheet" href="style.css">
+<script>
+// 日本語以外の端末で開かれたら英語のページへ（「日本語」リンクから来たときはそのまま）
+if (!/^ja/i.test(navigator.language || "") && !/[?&]lang=ja/.test(location.search)) location.replace("index-en.html");
+</script>
 </head>
 <body>
 <main>
 <h1>Metro<span class="accent">Flow</span></h1>
-<p class="muted">変拍子メトロノーム / Variable-meter metronome</p>
+<p class="muted">変拍子メトロノーム</p>
 <nav>
-  <a href="#ja">日本語</a>
-  <a href="#en">English</a>
   <a href="help.html">使い方ヘルプ</a>
-  <a href="help-en.html">Help (English)</a>
-  <a href="privacy.html">プライバシーポリシー / Privacy Policy</a>
+  <a href="privacy.html#ja">プライバシーポリシー</a>
+  <a href="index-en.html">English</a>
 </nav>
 
 <section id="ja">
@@ -42,29 +44,6 @@
 
 <h3>曲のデータはどこに保存されますか？</h3>
 <p>作った曲と設定は、お使いの端末の中だけに保存されます。機種変更などで移したいときは、曲の書き出し（Pro）でファイルにして、新しい端末で読み込んでください。</p>
-</section>
-
-<section id="en">
-<iframe class="video" src="https://www.youtube-nocookie.com/embed/aUb9bTvGVhc?rel=0" title="MetroFlow trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<p><a class="store" href="https://apps.apple.com/app/id6846887167">View on the App Store</a></p>
-<h2>Support</h2>
-<div class="box">
-  <p>For questions or bug reports, please email us at:</p>
-  <p><a href="mailto:metroflow.app@gmail.com">metroflow.app@gmail.com</a></p>
-  <p class="muted">Please include your device model, OS version, app version, and what happened. Replies may take a few days.</p>
-</div>
-
-<h3>I bought Pro, but the app still shows the free version</h3>
-<p>Tap "Restore purchase" in Settings. If you are signed in with the Apple ID you used to buy Pro, it will be restored at no extra cost. This also works on a new device.</p>
-
-<h3>Does the app play sound in silent mode?</h3>
-<p>Yes. The clicks and the rehearsal-mark voice play even in silent mode. Use the volume buttons to adjust the level.</p>
-
-<h3>The voice volume or pitch does not change</h3>
-<p>Some voices on the device ignore the volume and pitch settings (a limit of the device). Please choose another voice in Settings.</p>
-
-<h3>Where are my songs stored?</h3>
-<p>Your songs and settings are stored only on your device. To move them to another device, export your songs to a file (Pro) and open the file on the new device.</p>
 </section>
 
 <h2>Credits</h2>
